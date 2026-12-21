@@ -1,0 +1,842 @@
+# noslegal taxonomy v4.1 - boundary rules
+# Released 21 December 2026. Licensed on Apache 2.0 terms.
+#
+# These rules hold the guidance that does not fit a single row of the taxonomy:
+# the order in which checks apply, cross-facet rules and clarifying questions.
+# Definitions, exclusions, scope notes and topics live in the taxonomy itself and
+# are NOT repeated here: rules cite concepts by code, followed by their name.
+# Worked examples are in 2026.12.21_noslegal_boundary_examples_v4.1.csv (linked by rule id).
+# Organisation-specific choices are in 2026.12.21_noslegal_org_policies_v4.1.yaml (guide section 5.4).
+#
+# The human-readable document 'Boundary rules and examples' contains the same
+# rules and examples; keep the two in step.
+#
+# Field guide
+#   id                   stable identifier: BR-x.y matches 'Rule x.y' in the document,
+#                        where x is the taxonomy facet number (1 Work types, 2 Areas of
+#                        law, 3 Participants, 4 Roles, 5 Sectors)
+#   facets               facets the rule decides
+#   applies_when         candidate codes that trigger the rule (a classifier can
+#                        retrieve the rule when it is torn between these codes)
+#   applies_note         wording where the rule covers a whole family of codes
+#   scope                limits on when the rule applies
+#   basis                why the line is drawn here (for humans; may be omitted
+#                        from machine prompts)
+#   test                 ordered steps; the first step whose 'if' matches decides.
+#                        'then' keys: wkt, wkt_secondary, law, law_secondary, role,
+#                        role_secondary, par, par_feature, sec, action; or rule
+#                        (apply another rule, optionally from_step)
+#   also                 further guidance that applies alongside the steps
+#   clarifying_questions
+#     type: fact         ask per matter when the description does not settle it
+#     type: policy       settled once per organisation (key in 2026.12.21_noslegal_org_policies_v4.1.yaml)
+
+version: '4.1'
+release_date: '2026-12-21'
+release_policy: Releases contain settled guidance only. Unsettled points are tracked as GitHub issues.
+policies_file: 2026.12.21_noslegal_org_policies_v4.1.yaml
+examples_file: 2026.12.21_noslegal_boundary_examples_v4.1.csv
+principles:
+- id: GP1
+  title: Use the most specific code that fully describes the matter
+  text: Where the organisation supports sub-matters or linked matters, consider splitting the matter rather than using
+    a more general code. Use a category-level code (e.g. wkt-dsp Dispute resolution, law-sec-fsv Financial services law)
+    only as a fallback, where the subtype cannot be established after asking, or where the organisation's policy is to
+    classify and flag uncertainty. Splitting is mainly justified where parts of the work have different work types, because
+    work type records the purpose of the work; differences in area of law or sector are usually better captured with
+    secondary codes. Whether linked matters sit under a parent matter is for the organisation (guide section 5.4).
+- id: GP2
+  title: One primary code per facet, by dominant purpose or subject matter
+  text: Where several codes could apply within a facet, choose the one that best characterises the matter as a whole.
+    Secondary codes may be used where the organisation supports them and they are genuinely useful, including codes from
+    the same family as the primary (e.g. law-cor-1 Business entity law primary, law-cor-3 Corporate governance secondary).
+    A matter may carry a primary role tied to work type and a secondary role tied to area of law (e.g. role-dsp-2 Defendant
+    primary, role-emp-1 Employer secondary).
+- id: GP3
+  title: Classify based on the current state of a matter, not its anticipated future
+  text: Follow the organisation's policy (e.g. opening linked matters) and retain sufficient classification history to
+    support meaningful reporting over time. For example, if a matter is opened as Arbitration based on a threatened claim
+    under a contract which has an arbitration clause, reclassify it as Litigation if in fact the other party starts litigation
+    on the basis that the arbitration clause is not binding.
+- id: GP4
+  title: Residual - the five areas of need
+  text: 'Where names, definitions, scope notes and boundary rules leave genuine ambiguity, consider which classification
+    best supports the purposes for which noslegal is designed: delivery, knowledge, pipeline, people and governance.
+    Where these purposes favour different classifications, consider whether secondary codes or an explicit organisational
+    policy would be appropriate.'
+- id: GP5
+  title: Ask rather than guess
+  text: Where a classification depends on a fact the description does not state, ask the rule's clarifying question rather
+    than guess. A guessed code looks authoritative and propagates problematically. Where a rule gives a default, apply
+    it only if there is a lack of clarity which you cannot otherwise resolve. Where uncertainty remains, distinguish
+    between insufficient information, genuine ambiguity between concepts and the absence of a suitable concept. Where
+    a reliable classification cannot be established or you have doubts, escalate to the appropriate central team in your
+    organisation, explaining the nature of the problem so that they can either clarify it to you or address any gap.
+- id: GP6
+  title: Provide feedback to the noslegal team
+  text: Provide feedback to the noslegal team where classification difficulties suggest a gap in the taxonomy or a need
+    to clarify its definitions or guidance. This helps us to make it better for everyone. It also gives you an opportunity
+    to discuss a possible answer rather than waiting to see if the standard eventually evolves to provide that or a different
+    answer.
+- id: GP7
+  title: Jurisdiction-neutral classification
+  text: Classify legal work according to its purpose and substantive character, taking account of the function and effect
+    of local legal procedures rather than relying solely on their terminology or procedural labels. References to particular
+    legal procedures, regulatory instruments and institutions in the examples are illustrative.
+rules:
+- id: BR-1.1
+  title: Dispute or Enablement
+  facets:
+  - wkt
+  - role
+  applies_when:
+  - wkt-dsp
+  - wkt-dsp-1
+  - wkt-dsp-2
+  - wkt-dsp-3
+  - wkt-dsp-4
+  - wkt-enb
+  - role-dsp-1
+  - role-dsp-2
+  basis: The thinking reflected in the steps and examples below is that most demands never lead to formal proceedings.
+    Practically, these are best treated as part of ordinary operations for reporting, process and knowledge purposes.
+    Marking work as a 'dispute' signals that different handling and tracking apply.
+  test:
+  - if: A formal enforcement or litigation process has commenced (claim filed, arbitration commenced, injunction application
+      issued or about to be made)
+    then:
+      wkt: wkt-dsp Dispute resolution subtype for the process commenced (wkt-dsp-2 Litigation, wkt-dsp-3 Arbitration
+        or wkt-dsp-4 Determinative resolution)
+    note: Applies even if liability is not yet contested and even if quickly resolved by consent.
+  - if: Negotiation or facilitated dialogue over a contested position is itself the substance of the matter (e.g. confidential
+      settlement talks), whether or not a position has been rejected, and no formal process has commenced
+    then:
+      wkt: wkt-dsp-1 Consensual resolution
+  - if: A position asserted by one party has been rejected by the other, expressly, by conduct, or by non-compliance
+      by a stated deadline, or the client has decided to reject a position asserted against it and instructs Legal accordingly
+    then:
+      wkt: wkt-dsp Dispute resolution subtype for the process threatened or, if none, provided for by contract
+    note: A client still deciding how to respond stays in Enablement.
+  - if: 'Otherwise: demand sent or received but not rejected; intention to comply; verbal threat not followed up; concern
+      or risk; advice on options'
+    then:
+      wkt: relevant wkt-enb Enablement subtype (see BR-1.12), or another work type such as wkt-tra Transaction or wkt-dev
+        Development
+  clarifying_questions:
+  - type: fact
+    situation: Formal demand or pre-action letter received
+    question: What is the intended response - comply, reject, or not yet decided?
+  - type: fact
+    situation: Formal demand or pre-action letter sent
+    question: Has the recipient responded - complying, contesting, or neither - and has the stated deadline passed?
+  - type: fact
+    situation: The description mentions a dispute, claim or disagreement but no formal step
+    question: Has either party asserted a position in writing which the other has rejected, expressly or by conduct (e.g.
+      non-compliance by a deadline)?
+  - type: fact
+    situation: Verbal threat or warning
+    question: Has it been followed up in writing, or rebutted or contested by the other party?
+  - type: fact
+    situation: A dispute with no formal process described
+    question: Which process is threatened or anticipated - court proceedings, arbitration, or another determinative process
+      - and does the contract contain a dispute resolution clause?
+  - type: fact
+    situation: An injunction is sought
+    question: Is it sought from a court in support of its own process? If so, classify the matter as Litigation. If it
+      is sought from a court in support of arbitration, classify the matter as Arbitration.
+  - type: fact
+    situation: The parties are negotiating over a demand
+    question: Is the negotiation over a contested position, or over the terms of compliance with an uncontested demand?
+  - type: fact
+    situation: A dispute process has been threatened without specifying the type
+    question: Is there a dispute resolution clause? If so, the likely type can be inferred from this (e.g. arbitration),
+      unless and until a different actual type is commenced (e.g. litigation commenced despite arbitration clause).
+  - type: policy
+    key: on_character_change
+- id: BR-1.2
+  title: Transaction or Enablement
+  facets:
+  - wkt
+  applies_when:
+  - wkt-tra
+  - wkt-enb
+  - wkt-enb-1
+  - wkt-enb-2
+  - wkt-enb-6
+  - wkt-enb-7
+  basis: Distinguish between legal work that directly advances a transaction and legal work that equips others to undertake
+    transactional and related activities within appropriate legal and risk parameters. The distinction does not depend
+    on the stage of the transaction or who acted on the original transaction.
+  test:
+  - if: Directly supporting or undertaking a transaction, including negotiating new contractual commitments through a
+      new contract, amendment, renewal, extension or replacement
+    then:
+      wkt: appropriate wkt-tra Transaction subtype
+  - if: Directly supporting or undertaking work to give effect to the change in status, ownership, rights or obligations
+      that the transaction was intended to achieve, including through post-completion mechanics (e.g. post-closing price
+      adjustments, earn-out calculations or outstanding asset transfers)
+    then:
+      wkt: wkt-tra Transaction subtype
+    note: Such activities may be treated as process elements rather than as separate matters (see section 5.4 of the
+      guide).
+  - if: Enabling others to establish or manage contractual arrangements within appropriate legal and risk parameters,
+      including through advice, guidance, templates, playbooks and tools, or supporting the performance of continuing
+      contractual obligations (e.g. service levels under an outsourcing agreement or implementing changes under existing
+      contractual mechanisms such as change-control provisions or price-review clauses)
+    then:
+      wkt: appropriate wkt-enb Enablement subtype
+  - if: Supporting wider organisational initiatives relating to transactions, rather than directly advancing a particular
+      transaction (e.g. developing an acquisition integration framework or supporting post-acquisition integration)
+    then:
+      wkt: wkt-enb-7 Organisational initiatives
+  clarifying_questions:
+  - type: fact
+    situation: Transaction-related work
+    question: Is Legal directly supporting or undertaking the transaction activity (Transaction), or equipping others
+      to undertake the activity within appropriate legal and risk parameters (Enablement)?
+  - type: fact
+    situation: Work arising from a completed transaction
+    question: Is the work carrying out the deal's own completion mechanics (Transaction), or about performance of continuing
+      obligations (Enablement)?
+  - type: fact
+    situation: Amendment, renewal or extension of a signed arrangement
+    question: What changes to the contractual commitments are proposed, and is Legal being asked to directly support
+      the negotiation of those commitments (Transaction) or to equip others to undertake the activity within appropriate
+      legal and risk parameters (Enablement)?
+  - type: policy
+    key: sub_matters_and_process_elements
+- id: BR-1.3
+  title: GRC or Enablement for work driven by regulatory change
+  facets:
+  - wkt
+  applies_when:
+  - wkt-grc-3
+  - wkt-enb-1
+  - wkt-enb-2
+  - wkt-enb-4
+  - wkt-enb-5
+  - wkt-enb-6
+  - wkt-grc-4
+  basis: The taxonomy scope notes indicate that implementation should not be classified as wkt-grc-3 Risk and compliance,
+    so as to prevent that becoming a catch-all. Instead, a more specific context-based classification should be applied.
+  test:
+  - if: Interpreting new regulatory requirements, identifying compliance gaps, or designing risk management and compliance
+      frameworks or controls
+    then:
+      wkt: wkt-grc-3 Risk and compliance
+  - if: Implementing changes to a particular organisational activity following regulatory change
+    then:
+      wkt: appropriate to the purpose of the legal work, including the relevant Enablement or Transaction subtype, or
+        wkt-grc-4 Governance where the work concerns changes to the governance framework itself
+  - if: Developing or delivering training or guidance in response to regulatory change
+    then:
+      rule: BR-1.4
+  clarifying_questions:
+  - type: fact
+    situation: Regulatory change requiring updates
+    question: Is the main work interpreting the new requirements, identifying compliance gaps or establishing risk and
+      compliance frameworks or controls, or has that been done and the work is now implementing changes?
+  - type: fact
+    situation: Implementation work
+    question: Which activity is the implementation mainly supporting - selling, delivering, HR, suppliers, entity governance,
+      or something else?
+- id: BR-1.4
+  title: GRC or Enablement for training and guidance
+  facets:
+  - wkt
+  applies_when:
+  - wkt-grc-3
+  - wkt-enb-10
+  - wkt-enb-2
+  - wkt-enb-4
+  - wkt-enb-6
+  basis: Classify by purpose, not by the form of the deliverable.
+  test:
+  - if: The training is itself a compliance control (mandated or designed / assessed as a control)
+    then:
+      wkt: wkt-grc-3 Risk and compliance
+  - if: The training helps people implement a specific regulatory change or programme in a specific activity
+    then:
+      wkt: Enablement subtype of that activity (BR-1.12)
+      wkt_secondary: wkt-grc-3 Risk and compliance where the regulatory change is central
+  - if: General legal update, board briefing or know-how session not tied to a programme
+    then:
+      wkt: wkt-enb-10 Advice (residual)
+  clarifying_questions:
+  - type: fact
+    situation: Training or guidance work
+    question: Is the training a required element of a compliance programme? If not, is it helping people implement a
+      specific change - and in which activity?
+- id: BR-1.5
+  title: GRC or Enablement for regulatory supervision
+  facets:
+  - wkt
+  applies_when:
+  - wkt-grc-2
+  - wkt-enb-8
+  basis: Engagement with the organisation's own regulator concerns its own standing and carries a distinct risk profile;
+    authority requests are an operational burden where the organisation's own conduct is not in issue.
+  test:
+  - if: Supervision visit, information request or audit by the organisation's own regulator
+    then:
+      wkt: wkt-grc-2 Regulatory affairs
+  - if: Compulsory demand for documents or assets in someone else's process
+    then:
+      wkt: wkt-enb-8 Authority requests
+  clarifying_questions:
+  - type: fact
+    situation: An authority has demanded information
+    question: Is the demand from your own regulator supervising you, or for documents or assets in a process concerning
+      someone else?
+- id: BR-1.6
+  title: Investigative process or GRC
+  facets:
+  - wkt
+  - role
+  applies_when:
+  - wkt-ivp-3
+  - wkt-ivp-4
+  - wkt-ivp-5
+  - wkt-grc-3
+  basis: Fact-finding and remediation planning may engage different considerations concerning evidence preservation,
+    privilege and enforcement exposure. Distinguishing these types of work supports appropriate information handling,
+    governance and reporting.
+  test:
+  - if: An internal investigation into what happened, who knew and what was done
+    then:
+      wkt: wkt-ivp-3 Investigation (internal)
+      role: role-ivp-1 Investigator / Authority (the organisation conducting or commissioning the investigation)
+  - if: A prosecution, disciplinary proceedings or enforcement action has been brought, or a formal notice of proposed
+      action has been served, or a deferred prosecution agreement or similar negotiated resolution is under discussion
+    then:
+      wkt: wkt-ivp-5 Prosecution or enforcement
+  - if: An investigation by a state, regulatory or professional body, including while a prosecution or enforcement action
+      is being considered
+    then:
+      wkt: wkt-ivp-4 Investigation (official)
+  - if: Identifying compliance gaps and building remediation plans
+    then:
+      wkt: wkt-grc-3 Risk and compliance
+  clarifying_questions:
+  - type: fact
+    situation: An authority is considering prosecution or enforcement
+    question: Has a prosecution or enforcement action been brought, or is it still under consideration?
+- id: BR-1.7
+  title: The end of an investigation or enforcement proceeding
+  facets:
+  - wkt
+  - law
+  - role
+  applies_when:
+  - wkt-ivp
+  - wkt-grc-3
+  - wkt-enb-5
+  - wkt-dsp
+  - wkt-grc-4
+  basis: Once the proceeding concludes, subsequent work may have a different purpose or require different handling. Distinguishing
+    these types of work supports meaningful reporting, analysis and governance.
+  test:
+  - if: An individual named in a live investigation or proceeding seeks their own advice
+    then:
+      wkt: wkt-ivp-4 Investigation (official) or wkt-ivp-5 Prosecution or enforcement
+      law: law-cor-4 Liability (for a director)
+      role: role-ivp-2 Investigated person
+      role_secondary: role-cor-2 Director (where the individual is a board member)
+  - if: The proceeding is still live, including provisional findings and representations
+    then:
+      wkt: wkt-ivp-4 Investigation (official) or wkt-ivp-5 Prosecution or enforcement (BR-1.6)
+  - if: Once the process has been concluded - contesting the finding in another forum (e.g. a court challenge to the
+      regulator's decision)
+    then:
+      wkt: wkt-dsp-2 Litigation
+      role: role-dsp-1 Claimant
+  - if: Once the process has been concluded - designing and implementing the compliance response, including changes to
+      the governance framework
+    then:
+      rule: BR-1.3
+  - if: Once the process has been concluded - advice to a director or corporate officer on residual exposure where no
+      further live proceedings exist
+    then:
+      wkt: wkt-enb-5 Entity management
+      law: law-cor-4 Liability
+      role: role-cor-2 Director
+  clarifying_questions:
+  - type: fact
+    situation: An investigation has produced a finding
+    question: Is the finding provisional with further steps still available in the same process, or has the proceeding
+      concluded?
+  - type: fact
+    situation: The proceeding has concluded
+    question: What is happening next - contesting the finding, designing a compliance response, implementing an agreed
+      change, or an individual seeking their own advice?
+  - type: policy
+    key: on_character_change
+- id: BR-1.8
+  title: Intra-group restructuring or M&A
+  facets:
+  - wkt
+  applies_when:
+  - wkt-tra-1
+  - wkt-dir-1
+  basis: Intra-group restructurings lack the arm's-length negotiation, market exposure and price discovery that make
+    M&A a meaningful category.
+  test:
+  - if: External party acquiring or disposing of a business interest
+    then:
+      wkt: wkt-tra-1 M&A
+  - if: Within the group with no change in ultimate ownership (merger of subsidiaries, collapsing a holding structure,
+      intra-group transfer, group simplification)
+    then:
+      wkt: wkt-dir-1 Reorganisation (solvent)
+  clarifying_questions:
+  - type: fact
+    situation: A merger or transfer where the parties' relationship is unclear
+    question: Is there an external counterparty, or is everything within the same group with no change in ultimate ownership?
+- id: BR-1.9
+  title: Counterparty insolvency
+  facets:
+  - wkt
+  - law
+  applies_when:
+  - wkt-dir-2
+  - wkt-enb-6
+  - wkt-dsp
+  basis: Where the client takes part in the process, the insolvency regime governs its rights and strategy. Where it
+    merely responds, the work is about its own arrangements; the insolvency dimension is still captured in the law facet.
+  test:
+  - if: The client actively participates in the counterparty's formal insolvency process (proving claims, exercising
+      step-in rights, enforcing security or bonds)
+    then:
+      wkt: wkt-dir-2 Turnaround / liquidation
+      law: law-isv-1 Corporate insolvency law
+  - if: The client is merely affected and is adjusting its own arrangements (e.g. continuity of supply)
+    then:
+      wkt: relevant Enablement subtype, usually wkt-enb-6 Third party relationships
+      law: law-isv-1 Corporate insolvency law where insolvency law is in issue
+  clarifying_questions:
+  - type: fact
+    situation: A counterparty is insolvent
+    question: Is the client taking part in the insolvency process (proving claims, step-in, enforcing security or bonds),
+      or adjusting its own arrangements because of it?
+- id: BR-1.10
+  title: Internal employment process or Dispute
+  facets:
+  - wkt
+  - role
+  applies_when:
+  - wkt-enb-4
+  - wkt-dsp-1
+  - wkt-dsp-2
+  - wkt-dsp-4
+  scope: This rule concerns matters between an employer and a current or former employee or worker. Matters with contractors
+    and other counterparties, and collective disputes with a trade union, follow BR-1.1.
+  basis: An internal grievance or disciplinary process is the employer's own procedure for resolving workplace issues.
+    Rejecting a grievance is an outcome of that procedure, not a crystallised dispute. Where the legal work concerns
+    a contested legal claim outside the employer's own procedure, the thresholds in BR-1.1 apply as for any other counterparty,
+    whether or not the internal procedure has concluded.
+  test:
+  - if: The legal work concerns the conduct or resolution of the employer's own procedure (grievance, disciplinary, performance
+      management, exit, or an internal appeal)
+    then:
+      wkt: wkt-enb-4 Personnel
+      role: role-emp-1 Employer
+  - if: The legal work concerns a contested legal claim outside the employer's own procedure (e.g. settlement negotiations,
+      a pre-action letter, mandatory pre-claim conciliation, or a complaint to an agency that must precede a claim),
+      whether or not the internal procedure has concluded, and no claim has been filed
+    then:
+      rule: BR-1.1
+      from_step: 2
+  - if: A claim has been filed with a court, tribunal or other body able to decide it
+    then:
+      wkt: wkt-dsp Dispute resolution subtype for the process commenced (BR-1.1 step 1)
+      role: role-dsp-2 Defendant
+      role_secondary: role-emp-1 Employer
+  clarifying_questions:
+  - type: fact
+    situation: An employee grievance or dispute
+    question: Is the legal work concerned with the employer's own procedure or with resolving a contested legal claim
+      outside that procedure?
+  - type: fact
+    situation: A formal step outside the procedure
+    question: Has a claim been filed with a court, tribunal or other body able to decide it?
+  - type: policy
+    key: on_character_change
+- id: BR-1.11
+  title: Development or another work type
+  facets:
+  - wkt
+  applies_when:
+  - wkt-dev
+  - wkt-dev-1
+  - wkt-dev-2
+  - wkt-dev-3
+  - wkt-grc-3
+  - wkt-fin
+  - wkt-tra-1
+  - wkt-tra-2
+  - wkt-enb-2
+  basis: Overusing wkt-dev Development would dilute its signal; build-phase and commercial-phase work need different
+    expertise.
+  test:
+  - if: A more specific work type describes the dominant legal work - compliance frameworks (wkt-grc-3 Risk and compliance,
+      even if built from scratch), financings (wkt-fin Finance), acquisitions (wkt-tra-1 M&A), terms or marketing for
+      a live product (wkt-enb-2 Revenue support)
+    then:
+      wkt: that work type
+  - if: Creating, materially changing or decommissioning a specific asset is the primary purpose - building, infrastructure,
+      a new product or platform in its build phase
+    then:
+      wkt: wkt-dev-1 New development, wkt-dev-2 Modification / expansion or wkt-dev-3 Decommissioning
+  clarifying_questions:
+  - type: fact
+    situation: Asset stage (build or live)
+    question: Is the product or platform still in its build phase, including launch-readiness work (New development),
+      or already live, with Legal supporting its commercialisation (Revenue support or Delivery)? Where both run in parallel,
+      classify by the dominant activity in the current phase.
+  - type: fact
+    situation: Contract with a development partner
+    question: Are you negotiating the development agreement itself (Commercial contracts, within a wider New development
+      matter), or managing the overarching development initiative (New development)?
+  - type: fact
+    situation: Compliance technology system
+    question: Is the legal work focused on the system as a compliance control (Risk and compliance), or as an asset being
+      built (New development)?
+  - type: fact
+    situation: Retiring or replacing something
+    question: Is this end-of-life decommissioning of a physical or technology asset (Decommissioning), or updating documents,
+      templates or policies (classify by the activity they support, never Decommissioning)?
+  - type: fact
+    situation: Joint venture development
+    question: Is a joint entity being established (M&A) or a contractual collaboration agreed (Commercial contracts)?
+      Once the product is being built, the work is New development. Will the client hold an interest in the joint entity?
+      If so, its role is role-tra-6 Contractual party with role-cor-1 Shareholder / Member secondary; otherwise role-tra-6
+      Contractual party alone.
+- id: BR-1.12
+  title: Enablement subtype selection
+  facets:
+  - wkt
+  - law
+  applies_when:
+  - wkt-enb
+  applies_note: the work types within wkt-enb Enablement
+  basis: Classify by the dominant purpose of the legal work, having regard to the asset, relationship or activity supported,
+    rather than whether the work is routine or reactive. An organisational activity or third-party arrangement may serve
+    several objectives. Neither the contractual structure nor the direction of money flow determines the classification.
+  test:
+  - if: The dominant purpose is enabling the client to structure, price, market or sell its products or services, including
+      through standard terms, pricing frameworks, sales playbooks and marketing compliance guidance, whether directly
+      or through third parties
+    then:
+      wkt: wkt-enb-2 Revenue support
+  - if: The dominant purpose is supporting the management or protection of the client's own physical, financial or intellectual
+      property resources, including premises it leases and protection of its brand or IP in the context of a third-party
+      arrangement
+    then:
+      wkt: wkt-enb-3 Internal resources
+  - if: The dominant purpose is enabling the establishment or management of third-party relationships, including procurement,
+      outsourcing, distribution, reseller, media and sponsorship arrangements, and addressing contractual terms, obligations,
+      liability, exclusivity, exit or changes under existing contractual mechanisms
+    then:
+      wkt: wkt-enb-6 Third party relationships
+    note: Where the third party is integral to delivery to the client's customers, consider wkt-enb-1 Delivery as a secondary
+      work type.
+  - if: The dominant purpose is supporting the delivery of products or services that the client has committed to provide,
+      including performance, customer complaints and delivery compliance
+    then:
+      wkt: wkt-enb-1 Delivery
+    note: Where a third party is integral to that delivery, consider wkt-enb-6 Third party relationships as a secondary
+      work type.
+  - if: Where the work concerns both the client's arrangements with a third party and its own delivery obligations to
+      customers, and neither predominates
+    then:
+      wkt: wkt-enb-6 Third party relationships
+      wkt_secondary: wkt-enb-1 Delivery
+  - if: None of the above applies
+    then:
+      wkt: another Enablement subtype, having regard to its definition and scope note; wkt-enb-9 Representation (residual)
+        or wkt-enb-10 Advice (residual) only where no more specific work type applies
+  also:
+  - For direct negotiation of new contractual commitments, see BR-1.2. For participation in a third party's insolvency
+    process, including bond calls or step-in rights, see BR-1.9. For advertising and marketing Area of law selection,
+    see BR-2.4. For distribution of goods, consider law-sec-rwt-2 Wholesale and distribution law; otherwise consider
+    law-obl-1 Contract law where the work concerns contractual arrangements.
+  clarifying_questions:
+  - type: fact
+    situation: Revenue support or Delivery
+    question: Is the legal work primarily supporting how the client structures, prices, markets or sells its products
+      or services (Revenue support), or how it delivers what it has committed to provide (Delivery)?
+  - type: fact
+    situation: Distribution, sponsorship or other revenue-enabling arrangement
+    question: Is the main question about how the client's products or services are offered or marketed (Revenue support),
+      the establishment or management of the third-party relationship itself (Third party relationships), or the protection
+      of the client's own brand or IP (Internal resources)?
+  - type: fact
+    situation: Third-party involvement in delivery
+    question: Is the main question about the client's rights and obligations in relation to the third party (Third party
+      relationships), its own obligations to its customers (Delivery), or both, with neither predominating (Third party
+      relationships primary; Delivery secondary)?
+  - type: fact
+    situation: Internal resources or Delivery
+    question: Does the work concern the management or protection of the client's own resources (Internal resources),
+      or its obligations to customers in relation to those resources (Delivery)?
+  - type: fact
+    situation: Residual classification
+    question: Is there a particular asset, relationship or activity that the legal work supports (consider the relevant
+      Enablement subtype)? If no more specific work type applies, does the work involve representing the client's interests
+      in an official, administrative or public process (Representation (residual)), or providing legal advice, assistance,
+      general guidance or training (Advice (residual))?
+- id: BR-2.1
+  title: Prefer specific over general areas of law
+  facets:
+  - law
+  applies_when:
+  - law-obl-1
+  - law-obl-2
+  - law-reg
+  - law-sec
+  basis: Almost every matter has a contract dimension; defaulting to law-obl-1 Contract law would collapse the data into
+    one code. Among specific codes, the one most central to the legal work best signals the expertise and precedent engaged.
+  test:
+  - if: A sectoral code (law-sec-...) or a subject-specific code (e.g. law-ipr Intellectual property law, law-lab Labour
+      law, law-isv Insolvency and restructuring law, law-tax Tax law, law-pub Public law, law-wro Wrongdoing, law-inf
+      Information law, law-cor Corporate law) applies
+    then:
+      law: the specific code most central to the legal work as primary; another specific code as secondary where relevant
+  - if: Nothing more specific applies
+    then:
+      law: law-obl-1 Contract law or law-obl-2 Delict / tort law
+  also:
+  - Look through the mechanism (reviewing or negotiating a contract) to the subject matter it serves.
+  - 'A sector is often the context rather than the distinctive legal work: insolvency, personal liability or administrative
+    law in a regulated sector usually takes the subject-specific code as primary, with the sectoral code secondary.'
+  - law-obl-1 Contract law may be a secondary code where contract interpretation is genuinely central.
+  clarifying_questions:
+  - type: fact
+    situation: The matter is described in general contract or regulatory terms
+    question: Does it involve a specific sector's legal framework, or a subject-specific area such as IP, employment,
+      insolvency, tax or data protection?
+- id: BR-2.2
+  title: Financial services regulation or professional regulation
+  facets:
+  - law
+  applies_when:
+  - law-reg-5
+  - law-sec-fsv
+  - law-sec-pro-1
+  - law-sec-pro-2
+  - law-sec-pro-3
+  basis: Financial services and professional services each have sectoral codes; law-reg-5 Professional regulation is
+    kept for questions that cut across professions.
+  test:
+  - if: Supervision or enforcement by a financial services regulator, or the legislation and rules that govern financial
+      services
+    then:
+      law: law-sec-fsv Financial services law subtype
+  - if: Regulation or discipline of lawyers or legal services providers
+    then:
+      law: law-sec-pro-1 Legal services law
+  - if: Regulation or discipline of accountants or auditors
+    then:
+      law: law-sec-pro-2 Accounting / audit services law
+  - if: Regulation or discipline of another specific profession (e.g. a medical regulator for doctors)
+    then:
+      law: law-sec-pro-3 Other regulated professions law
+  - if: Matters across professions (e.g. the general powers of professional regulators)
+    then:
+      law: law-reg-5 Professional regulation
+  clarifying_questions:
+  - type: fact
+    situation: A regulator is involved but not identified
+    question: Which regulator or regulatory regime is involved?
+- id: BR-2.3
+  title: Formation of investment vehicles
+  facets:
+  - law
+  - wkt
+  - role
+  applies_when:
+  - law-sec-fsv-2
+  - law-cor-1
+  basis: For regulated vehicles the regulatory framework drives the substantive choices; entity law supplies the wrapper.
+  test:
+  - if: Regulated investment vehicle (fund, limited partnership used as a fund, collective investment scheme or similar
+      regulated fund)
+    then:
+      law: law-sec-fsv-2 Investment management and conduct law
+      law_secondary: law-cor-1 Business entity law
+      wkt: wkt-fin-7 Collective investments
+      role: role-fin-8 Sponsor / Manager (where the client is the sponsor or manager)
+  - if: Ordinary unregulated entity
+    then:
+      law: law-cor-1 Business entity law
+  clarifying_questions:
+  - type: fact
+    situation: Forming an entity through which investments will be made
+    question: Is the vehicle a regulated investment vehicle or an ordinary unregulated entity?
+- id: BR-2.4
+  title: Leases, advertising and recalls
+  facets:
+  - law
+  applies_when:
+  - law-sec-res-1
+  - law-lnd-1
+  - law-sec-ins-2
+  - law-reg-4
+  - law-sec-mfg-1
+  - law-sec-rwt-2
+  basis: Each of these subjects appears in the topics of more than one area of law; these rules say which code is primary.
+  test:
+  - if: A commercial lease or landlord and tenant matter
+    then:
+      law: law-sec-res-1 Commercial real estate law
+      law_secondary: law-lnd-1 General land law where title, easements or other property-law issues are central
+  - if: Advertising of a regulated product with its own advertising rules (e.g. financial products, gambling, medicines)
+    then:
+      law: the product's sectoral code
+      law_secondary: law-sec-ins-2 Media and entertainment law
+  - if: Other advertising-code compliance, for any advertiser
+    then:
+      law: law-sec-ins-2 Media and entertainment law
+  - if: A distributor's or wholesaler's own traceability and recall duties
+    then:
+      law: law-sec-rwt-2 Wholesale and distribution law
+  - if: Recall obligations under product safety law
+    then:
+      law: law-sec-mfg-1 Product safety law
+  clarifying_questions:
+  - type: fact
+    situation: Advertising compliance
+    question: Does the product being advertised have its own advertising rules (e.g. a financial product)?
+- id: BR-3.1
+  title: Bodies with a public character
+  facets:
+  - par
+  applies_when:
+  - par-per-3.3
+  - par-per-3.1
+  - par-per-3.2
+  basis: Authority stays form-based; public character is recorded through features, which avoids pulling private contractors
+    into Authority.
+  test:
+  - if: Part of the state, or a body exercising governmental or administrative power (e.g. a government department, a
+      public hospital body established by statute)
+    then:
+      par: par-per-3.3 Authority
+  - if: Separate from but owned or controlled by an authority
+    then:
+      par: par-per-3.1 Corporate body (or par-per-3.2 Unincorporated body)
+      par_feature: par-f-1.3 Public enterprise
+  - if: Not an authority but performing functions of a public nature (e.g. a non-profit social housing provider)
+    then:
+      par: par-per-3.1 Corporate body (or par-per-3.2 Unincorporated body)
+      par_feature: par-f-1.5 Public function body
+  - if: Private body with no public function
+    then:
+      par: par-per-3.1 Corporate body
+  also:
+  - 'Record participant types separately for the client and for the main counterparty: either may be an authority or
+    a body with a public character.'
+  clarifying_questions:
+  - type: fact
+    situation: An organisation with public characteristics whose status is unclear
+    question: Is it part of the state or exercising governmental power; owned or controlled by an authority; or a private
+      body performing public functions?
+- id: BR-4.1
+  title: Client roles in commercial goods and services contracts
+  facets:
+  - role
+  applies_when:
+  - role-tra-1
+  - role-tra-2
+  - role-tra-6
+  - role-enb-2
+  basis: Commercial contracts are high-volume; a residual role would weaken the role facet.
+  test:
+  - if: The client is acquiring goods, services or rights
+    then:
+      role: role-tra-1 Buyer
+  - if: The client is supplying goods, services or rights
+    then:
+      role: role-tra-2 Seller
+  also:
+  - Keep the same role for the life of the relationship, including ongoing management after signing (wkt-enb-6 Third
+    party relationships or wkt-enb-1 Delivery).
+  - role-enb-2 Supplier / Third party is for an external supplier to the organisation, not for the client as supplier.
+  - role-tra-6 Contractual party remains for contracts where neither Buyer nor Seller fits.
+  clarifying_questions:
+  - type: fact
+    situation: A commercial contract where the client's side is not stated
+    question: Is the client procuring the goods or services, or supplying them?
+- id: BR-4.2
+  title: Corporate-adjacent individuals - work type by subject matter, role by capacity
+  facets:
+  - role
+  - wkt
+  - law
+  applies_when:
+  - role-cor-2
+  - role-enb-1
+  - role-emp-1
+  - role-dsp-2
+  - wkt-enb-5
+  - wkt-ivp
+  - law-cor-3
+  - law-cor-4
+  basis: Subject matter drives work type and area of law; capacity is a separate dimension carried by the role facet.
+    Duplicating work types by client type would fragment the taxonomy.
+  test:
+  - if: The organisation is the client and a director's or officer's conduct is the subject (e.g. concern that a departing
+      director will solicit customers), before any dispute
+    then:
+      wkt: wkt-enb-4 Personnel
+      law: law-cor-4 Liability where the question is the director's liability (e.g. for breach of duty); otherwise law-cor-3
+        Corporate governance
+      role: role-emp-1 Employer where the director is also an employee; otherwise role-enb-1 Function
+  - if: The individual is a named party to a claim
+    then:
+      wkt: wkt-dsp-2 Litigation
+      role: role-dsp-2 Defendant
+      role_secondary: role-cor-2 Director
+  - if: A board member advised personally while an investigation or enforcement proceeding is live
+    then:
+      wkt: wkt-ivp-4 Investigation (official) or wkt-ivp-5 Prosecution or enforcement
+      law: law-cor-4 Liability
+      role: role-ivp-2 Investigated person
+      role_secondary: role-cor-2 Director
+  - if: Non-contentious personal advice to a board member (duties, exposure) where no investigation, proceeding or claim
+      is live
+    then:
+      wkt: wkt-enb-5 Entity management
+      law: law-cor-3 Corporate governance or law-cor-4 Liability
+      role: role-cor-2 Director
+  - if: Personal advice to a trustee, partner or non-board officer
+    then:
+      role: role-enb-1 Function
+  also:
+  - Director or fiduciary-duty language does not by itself make the individual the client.
+  - wkt-grc-2 Regulatory affairs may be a secondary work type where exposure arises from an ongoing regulatory relationship.
+  clarifying_questions:
+  - type: fact
+    situation: The client contact is a director, trustee, partner or senior executive and the advice concerns their duties
+      or exposure
+    question: Is the advice being given to the organisation, or to the individual personally? Is the individual an employee?
+- id: BR-5.1
+  title: Sector - ask rather than guess
+  facets:
+  - sec
+  applies_when:
+  - sec
+  applies_note: the codes within sec Sector
+  basis: Sector drives area-of-law choices; a guessed sector looks authoritative and propagates silently.
+  test:
+  - if: Clear sector signal (e.g. 'our bank', 'the hospital', 'our construction sites')
+    then:
+      sec: sector from the signal
+  - if: No sector signal
+    then:
+      action: ask
+  clarifying_questions:
+  - type: fact
+    situation: No sector signal in the description
+    question: What sector does your organisation operate in - for example financial services, healthcare, construction,
+      technology, retail?

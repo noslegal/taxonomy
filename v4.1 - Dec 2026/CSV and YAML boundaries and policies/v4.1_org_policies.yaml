@@ -1,0 +1,101 @@
+# noslegal taxonomy v4.1 - organisational classification policies
+# Released 21 December 2026. Licensed on Apache 2.0 terms.
+#
+# Choices that depend on the organisation rather than the matter. Make each once for
+# the organisation, record it where the people and software doing the classification
+# can use it, and revisit it only deliberately. The defaults are suggestions; set
+# 'value' to your organisation's choice (it falls back to 'default' if absent).
+# Rules in 2026.12.21_noslegal_boundary_rules_v4.1.yaml refer to these by key (clarifying_questions of
+# type 'policy'). The guide, section 5.4, explains each choice.
+#
+# Field guide
+#   key        stable identifier, referenced from the boundary rules
+#   question   the choice the organisation makes
+#   options    permitted values (where the choice is from a fixed set)
+#   default    the noslegal default
+#   effect     what each option means for classification
+#   principle  related general principle in 2026.12.21_noslegal_boundary_rules_v4.1.yaml
+
+version: '4.1'
+release_date: '2026-12-21'
+source: Guide section 5.4 (Organisational classification and implementation policies)
+policies:
+- key: client_types
+  title: Client types
+  question: Does your organisation act for organisations, individuals, or both?
+  options:
+  - organisations
+  - individuals
+  - both
+  default: both
+  effect:
+    both: Ask "Is the client an individual or an organisation?" whenever a description does not make it clear.
+    organisations: Treat every client as an organisation without asking.
+    individuals: Treat every client as an individual without asking.
+  facets:
+  - par
+  - wkt
+  - law
+  - role
+  reason: Whether the client is an individual or an organisation affects the participant, work type, area of law
+    and role.
+- key: on_character_change
+  title: Change of character
+  question: When a matter changes character (for example, Enablement work crosses into dispute, or an investigation
+    concludes), is the existing matter reclassified or a new linked matter opened?
+  options:
+  - new_linked_matter
+  - reclassify_in_place
+  default: new_linked_matter
+  effect:
+    new_linked_matter: Open a new linked matter; keep the original classification of the first matter.
+    reclassify_in_place: Reclassify the existing matter, recording the earlier classification and the date of the
+      change.
+  principle: GP3
+  reason: Keeping the original classification lets you report, for example, how often Enablement work becomes a
+    dispute.
+- key: secondary_codes
+  title: Secondary codes
+  question: Do your systems support secondary codes within a facet?
+  options:
+  - true
+  - false
+  default: true
+  effect:
+    true: Secondary codes may be used, including from the same family as the primary.
+    false: Record the primary code only.
+  principle: GP2
+- key: sub_matters_and_process_elements
+  title: Sub-matters and process elements
+  question: Do your systems support sub-matters or linked matters?
+  options:
+  - true
+  - false
+  default: true
+  effect:
+    true: Split a matter mainly where parts of the work have different work types (different purposes); capture
+      differences in area of law or sector with secondary codes. Whether linked matters must sit under a parent
+      matter is for the organisation.
+    false: Use the most specific single code that describes the matter as a whole.
+  also: Consider whether individual activities are better captured as process elements within a matter or as separate
+    or linked matters with their own classification.
+  principle: GP1
+- key: clarifying_questions
+  title: Clarifying questions
+  question: When a description does not settle a point, should people and software ask a clarifying question, or
+    classify on the information available and flag the uncertainty?
+  options:
+  - ask
+  - classify_and_flag
+  default: ask
+  effect:
+    ask: Ask the rule's clarifying question rather than guess.
+    classify_and_flag: Classify on the information available, apply any default the rule gives, and flag the uncertainty.
+  principle: GP5
+- key: unresolved_classifications
+  title: Unresolved classifications
+  question: Does your organisation have a policy for resolving classification uncertainties, including escalation
+    where necessary?
+  default: Record unresolved classifications separately from taxonomy codes, establish a process for their resolution,
+    and use the outcomes to improve future classification guidance.
+  principle: GP5

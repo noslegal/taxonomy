@@ -1,0 +1,13 @@
+System type,Code,Definition
+Civil,lst-1,"Systems derived from Roman law as developed in continental Europe (e.g. the French, German and Spanish traditions), in which comprehensive codes are the primary source of private law. Excludes Nordic and Roman-Dutch systems (see those types)."
+Common,lst-2,"Systems derived from English common law, in which judicial precedent is a primary source of law alongside legislation. Excludes Scots law (see Scots)."
+Customary,lst-3,"Law based on the long-established customs and practices of a community, including traditional and tribal law, whether or not recognised by the state courts."
+Hindu,lst-4,"Religious law derived from Hindu texts and tradition, typically applied to personal and family matters."
+Hybrid,lst-5,A system in which two or more types operate with no single dominant type. The component types are listed separately in 6.4.
+Islamic,lst-6,"Religious law derived from Islamic sources (Sharia), whether applied generally or only to personal and family matters."
+Jewish,lst-7,"Religious law derived from Jewish sources (Halakha), typically applied to personal and family matters."
+Nordic,lst-8,"The legal systems of Denmark, Finland, Iceland, Norway and Sweden: civilian in character but relying less on comprehensive codification than Civil systems."
+Roman-Dutch,lst-9,"Systems derived from Roman-Dutch law as received in southern Africa and Sri Lanka, usually now mixed with common law."
+Scots,lst-10,The legal system of Scotland: a mixed system combining civilian and common law elements.
+Socialist,lst-11,"Systems based on, or substantially retaining, socialist legal theory (e.g. state ownership of the means of production and law subordinate to the ruling party)."
+Christian,lst-12,"Religious law derived from Christian sources, including the canon law of the Catholic Church and the law of other churches, whether applied generally (e.g. Vatican) or only to personal and family matters."
